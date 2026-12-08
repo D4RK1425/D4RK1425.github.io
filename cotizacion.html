@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cotizador Técnico Interactivo de MIJ CONNECT: estima arquitectura, plazos e inversión referencial para proyectos de Cableado Estructurado, Fibra Óptica, Wi-Fi Empresarial y Saneamiento de Racks.">
+  <meta name="theme-color" content="#0F172A">
+  <title>Cotizador Técnico Interactivo | MIJ CONNECT Panamá</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+  <script src="scripts.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+
+  <!-- Header Corporativo -->
+  <header class="site-header">
+    <div class="shell header-bar">
+      <a class="brand" href="index.html" aria-label="MIJ CONNECT, ir al inicio">
+        <span class="brand-mark" aria-hidden="true"><i data-lucide="network"></i></span>
+        <span class="brand-name">MIJ CONNECT<small>Network &amp; Fiber Engineering</small></span>
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Abrir menú de navegación">
+        <i data-lucide="menu" data-menu-icon></i>
+      </button>
+
+      <nav class="navigation" id="primary-nav" aria-label="Navegación principal">
+        <a href="index.html">Inicio</a>
+        <a href="servicios.html">Servicios</a>
+        <a href="portafolio.html">Portafolio</a>
+        <a href="proceso.html">Proceso</a>
+        <a href="nosotros.html">Nosotros</a>
+        <a href="contacto.html">Contacto</a>
+        <a class="nav-cta" href="cotizacion.html" aria-current="page">Cotizar Proyecto <i data-lucide="arrow-up-right"></i></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- Hero de Página -->
+    <section class="page-hero bg-grid-dark" aria-labelledby="quoter-hero-title">
+      <div class="shell">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> Dimensionamiento e Inspección Preventa</p>
+        <h1 id="quoter-hero-title">Cotizador Técnico Interactivo de Infraestructura.</h1>
+        <p class="page-lead">Configura los parámetros de tu proyecto para obtener en tiempo real una arquitectura recomendada, plazo estimado de ejecución y rango referencial de inversión, o solicita formalmente un Site Survey en tus instalaciones.</p>
+      </div>
+    </section>
+
+    <!-- Cotizador Interactivo + Resumen Dinámico en Tiempo Real -->
+    <section class="section bg-grid-light" aria-label="Configurador técnico de cotización">
+      <div class="shell quoter-layout">
+
+        <!-- Panel Izquierdo: Configurador y Formulario Validado -->
+        <div class="quoter-panel">
+          <form id="quote-form" novalidate aria-label="Formulario de cotización técnica">
+            <!-- Banner opcional cuando viene desde un caso de portafolio -->
+            <div class="quote-reference-banner" id="quote-reference" hidden>
+              <div>
+                <span style="color: var(--slate-500); font-size: 0.78rem;">Basado en caso de referencia:</span>
+                <strong id="quote-reference-name" style="display:block; color: var(--navy-900);"></strong>
+              </div>
+              <button class="btn btn-outline" type="button" id="quote-reference-clear" style="padding: 0.35rem 0.75rem; font-size: 0.78rem;">Quitar referencia</button>
+            </div>
+
+            <!-- Paso 1: Tipo de Proyecto -->
+            <h2 class="form-step-title"><span class="step-num">01</span> Selecciona el Tipo de Proyecto</h2>
+            <div class="selector-grid-2" role="radiogroup" aria-label="Tipo de proyecto">
+              <label class="choice-card is-selected">
+                <input type="radio" name="tipo" value="Cableado Estructurado" checked>
+                <span class="choice-card-head"><i data-lucide="cable"></i> Cableado Estructurado</span>
+                <small>Puntos de red Cat6 / Cat6A, patch panels, gabinetes y certificación Fluke.</small>
+              </label>
+
+              <label class="choice-card">
+                <input type="radio" name="tipo" value="Fibra Óptica">
+                <span class="choice-card-head"><i data-lucide="git-branch"></i> Fibra Óptica</span>
+                <small>Backbone vertical/campus OM3, OM4 u OS2, fusión en ODF y pruebas OTDR.</small>
+              </label>
+
+              <label class="choice-card">
+                <input type="radio" name="tipo" value="Wi-Fi Empresarial">
+                <span class="choice-card-head"><i data-lucide="wifi"></i> Wi-Fi Empresarial</span>
+                <small>Site Survey RF, Access Points Wi-Fi 6/6E de alta densidad y switching PoE+.</small>
+              </label>
+
+              <label class="choice-card">
+                <input type="radio" name="tipo" value="Mantenimiento de Rack">
+                <span class="choice-card-head"><i data-lucide="server"></i> Mantenimiento de Rack</span>
+                <small>Saneamiento MDF/IDF, peinado con velcro, ordenadores y etiquetado TIA-606-C.</small>
+              </label>
+            </div>
+
+            <!-- Paso 2: Cantidad de Nodos / Puntos y Tipo de Inmueble -->
+            <h2 class="form-step-title"><span class="step-num">02</span> Dimensionamiento y Tipo de Inmueble</h2>
+
+            <div class="nodes-control" style="margin-bottom: 1.15rem;">
+              <div class="nodes-control-top">
+                <label for="nodos-input">Cantidad aproximada de <span id="nodos-unit-label">nodos de red (Cat6 / Cat6A)</span>:</label>
+                <div class="nodes-number-wrap">
+                  <input id="nodos-input" name="nodos" type="number" min="4" max="600" value="48" aria-label="Cantidad aproximada de nodos">
+                  <span class="nodes-unit">uds.</span>
+                </div>
+              </div>
+              <input class="range-slider" id="nodos-range" type="range" min="8" max="500" step="4" value="48" aria-label="Control deslizante de cantidad de nodos">
+              <div class="nodes-presets" aria-label="Valores rápidos de nodos">
+                <button class="preset-chip" type="button" data-nodes="16">16 (PyME)</button>
+                <button class="preset-chip is-active" type="button" data-nodes="48">48 (Piso Corporativo)</button>
+                <button class="preset-chip" type="button" data-nodes="96">96 (Sede Media)</button>
+                <button class="preset-chip" type="button" data-nodes="240">240 (Multi-Nivel)</button>
+                <button class="preset-chip" type="button" data-nodes="490">490 (Edificio)</button>
+              </div>
+            </div>
+
+            <label style="display:block; font-size:0.82rem; font-weight:600; color:var(--navy-900); margin-bottom:0.5rem;">Tipo de inmueble donde se ejecutará la obra:</label>
+            <div class="selector-grid-4" role="radiogroup" aria-label="Tipo de inmueble">
+              <label class="choice-card is-selected">
+                <input type="radio" name="inmueble" value="Oficina" checked>
+                <span class="choice-card-head"><i data-lucide="building-2"></i> Oficina</span>
+                <small>Piso o torre corporativa</small>
+              </label>
+
+              <label class="choice-card">
+                <input type="radio" name="inmueble" value="Bodega">
+                <span class="choice-card-head"><i data-lucide="warehouse"></i> Bodega</span>
+                <small>Nave o centro logístico</small>
+              </label>
+
+              <label class="choice-card">
+                <input type="radio" name="inmueble" value="Comercio">
+                <span class="choice-card-head"><i data-lucide="store"></i> Comercio</span>
+                <small>Plaza, local o sucursal</small>
+              </label>
+
+              <label class="choice-card">
+                <input type="radio" name="inmueble" value="Residencial">
+                <span class="choice-card-head"><i data-lucide="home"></i> Residencial</span>
+                <small>Edificio PH / complejo</small>
+              </label>
+            </div>
+
+            <div class="addon-checks" aria-label="Requerimientos técnicos complementarios">
+              <label class="addon-item">
+                <input type="checkbox" id="addon-certificacion" checked data-label="Certificación Fluke / OTDR + Planos As-Built">
+                <span>Certificación Fluke + Planos CAD As-Built</span>
+              </label>
+              <label class="addon-item">
+                <input type="checkbox" id="addon-canalizacion" data-label="Suministro de canalización EMT / Escalerilla">
+                <span>Incluir obra de canalización (EMT / Escalerilla)</span>
+              </label>
+              <label class="addon-item">
+                <input type="checkbox" id="addon-sla" data-label="Ejecución en horario nocturno / Fin de semana">
+                <span>Ejecución en ventana nocturna / fin de semana</span>
+              </label>
+              <label class="addon-item">
+                <input type="checkbox" id="addon-planos" data-label="Agendar visita de Site Survey en Panamá">
+                <span>Solicitar visita de Site Survey técnico en sitio</span>
+              </label>
+            </div>
+
+            <!-- Paso 3: Datos Corporativos de Contacto -->
+            <h2 class="form-step-title"><span class="step-num">03</span> Datos del Solicitante Corporativo</h2>
+            <p style="font-size: 0.82rem; margin-bottom: 1rem;">Los campos marcados con <span class="req" aria-hidden="true">*</span> son requeridos para generar la orden técnica preliminar.</p>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="nombre">Nombre y Apellido <span class="req" aria-hidden="true">*</span></label>
+                <input id="nombre" name="nombre" type="text" autocomplete="name" placeholder="Ej. Ing. Carlos Méndez" required aria-describedby="error-nombre">
+                <span class="field-error" id="error-nombre" aria-live="polite"></span>
+              </div>
+              <div class="field">
+                <label for="empresa">Empresa / Organización <span class="req" aria-hidden="true">*</span></label>
+                <input id="empresa" name="empresa" type="text" autocomplete="organization" placeholder="Ej. Grupo Logístico del Istmo S.A." required aria-describedby="error-empresa">
+                <span class="field-error" id="error-empresa" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="correo">Correo Corporativo <span class="req" aria-hidden="true">*</span></label>
+                <input id="correo" name="correo" type="email" autocomplete="email" placeholder="cmendez@empresa.com.pa" required aria-describedby="error-correo">
+                <span class="field-error" id="error-correo" aria-live="polite"></span>
+              </div>
+              <div class="field">
+                <label for="telefono">Teléfono / Celular Directo <span class="req" aria-hidden="true">*</span></label>
+                <input id="telefono" name="telefono" type="tel" autocomplete="tel" placeholder="+507 6400-0000" required aria-describedby="error-telefono">
+                <span class="field-error" id="error-telefono" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="area">Área de Ingeniería Destino (Opcional)</label>
+              <select id="area" name="area">
+                <option value="">Asignación automática por especialidad</option>
+                <option value="Dirección de Proyectos y Licitaciones">Dirección de Proyectos y Licitaciones</option>
+                <option value="Ingeniería Preventa y Diseño">Ingeniería Preventa y Diseño</option>
+                <option value="Operaciones, Certificación y SLA">Operaciones, Certificación y SLA</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="mensaje">Detalles Técnicos y Ubicación del Proyecto <span class="req" aria-hidden="true">*</span></label>
+              <textarea id="mensaje" name="mensaje" rows="4" required aria-describedby="error-mensaje" placeholder="Indica ubicación en Panamá, estado actual (obra gris o en operación), cantidad de niveles o fecha objetivo de entrega..."></textarea>
+              <span class="field-error" id="error-mensaje" aria-live="polite"></span>
+            </div>
+
+            <button class="btn btn-primary" type="submit" style="width: 100%; padding: 1rem; font-size: 0.96rem; margin-top: 0.5rem;">
+              <i data-lucide="file-check-2"></i> Generar Ficha de Cotización e Inspección Técnica
+            </button>
+          </form>
+
+          <!-- Vista de Confirmación y Descarga de Orden Preliminar -->
+          <section class="form-confirmation" id="form-success" aria-labelledby="quote-summary-title" hidden>
+            <div class="confirmation-badge">
+              <i data-lucide="check-circle-2" style="width:16px;height:16px;"></i>
+              <span>ORDEN REGISTRADA: <strong id="quote-tracking-code">MIJ-2026-0000</strong></span>
+            </div>
+            <h2 id="quote-summary-title" tabindex="-1" style="font-size: 1.55rem; margin-bottom: 0.45rem;">Ficha Preliminar de Proyecto Generada</h2>
+            <p style="font-size: 0.9rem; margin-bottom: 1rem;">Revisa el consolidado técnico de tu requerimiento. Puedes descargar el expediente en formato de texto para adjuntarlo a tu solicitud interna o enviarlo directamente a <strong>proyectos@mijconnect.com</strong>.</p>
+
+            <dl class="summary-dl" id="quote-summary"></dl>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
+              <button class="btn btn-primary" type="button" id="form-download">
+                <i data-lucide="download"></i> Descargar Ficha Técnica (.txt)
+              </button>
+              <button class="btn btn-outline" type="button" id="form-edit">
+                <i data-lucide="pencil"></i> Editar Parámetros
+              </button>
+              <button class="btn btn-outline" type="button" id="form-reset">
+                <i data-lucide="rotate-ccw"></i> Nueva Cotización
+              </button>
+            </div>
+          </section>
+        </div>
+
+        <!-- Panel Derecho Sticky: Resumen Técnico Dinámico en Tiempo Real -->
+        <aside class="quoter-summary-sidebar bg-grid-dark" id="live-summary" aria-live="polite" aria-label="Resumen técnico dinámico">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; margin-bottom:0.5rem;">
+            <span class="status-pill status-pill-dark">Cálculo Dinámico</span>
+            <span style="font-family:var(--font-mono); font-size:0.7rem; color:var(--slate-400);">USD / BALBOAS</span>
+          </div>
+          <h3>Resumen de Dimensionamiento</h3>
+          <p style="font-size: 0.82rem; color: var(--slate-400); margin-bottom: 1rem;">Estimación preliminar calculada según estándares de ingeniería B2B en Panamá.</p>
+
+          <div class="estimate-price-box">
+            <small>Inversión Referencial Estimada (Sin ITBMS)</small>
+            <strong id="sum-price">B/. 5,900 – B/. 7,750</strong>
+          </div>
+
+          <dl class="estimate-specs">
+            <div>
+              <dt>Especialidad</dt>
+              <dd id="sum-project">Cableado Estructurado</dd>
+            </div>
+            <div>
+              <dt>Tipo de Inmueble</dt>
+              <dd id="sum-property">Oficina</dd>
+            </div>
+            <div>
+              <dt>Volumen Estimado</dt>
+              <dd id="sum-nodes">48 nodos</dd>
+            </div>
+            <div>
+              <dt>Tiempo de Ejecución</dt>
+              <dd id="sum-timeline">10 a 15 días hábiles</dd>
+            </div>
+          </dl>
+
+          <div class="estimate-arch-note" style="margin-bottom: 0.85rem;">
+            <strong>Arquitectura Recomendada</strong>
+            <span id="sum-arch">1 Rack cerrado 24U–42U (MDF), Patch Panels angulares Cat6A, ordenadores de alta densidad y core L2+/L3.</span>
+          </div>
+
+          <div class="estimate-arch-note" style="margin-bottom: 0.85rem;">
+            <strong>Consideración por Inmueble</strong>
+            <span id="sum-property-note">Canalización oculta en cielo raso / ductería perimetral, bajo ruido visual y segmentación VLAN corporativa.</span>
+          </div>
+
+          <p style="margin: 0.9rem 0 0; font-family: var(--font-mono); font-size: 0.7rem; color: var(--slate-400); line-height: 1.5;">
+            Normativa base: <span id="sum-standards" style="color: var(--cyan-400);">ANSI/TIA-568.2-D · TIA-606-C · Certificación Fluke DSX</span>. El presupuesto definitivo se emite tras inspección física (Site Survey).
+          </p>
+        </aside>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer Corporativo -->
+  <footer class="site-footer">
+    <div class="shell">
+      <div class="footer-grid">
+        <div>
+          <a class="brand footer-brand" href="index.html">
+            <span class="brand-mark" aria-hidden="true"><i data-lucide="network"></i></span>
+            <span class="brand-name">MIJ CONNECT<small>Network &amp; Fiber Engineering</small></span>
+          </a>
+          <p class="footer-desc">Firma panameña de ingeniería especializada en cableado estructurado certificado, fibra óptica, redes empresariales de alta disponibilidad y saneamiento de infraestructura crítica.</p>
+          <div class="footer-certs">
+            <span>ANSI/TIA-568.2-D</span>
+            <span>ISO/IEC 11801</span>
+            <span>TIA-606-C</span>
+            <span>FLUKE CERTIFIED</span>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navegación</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="servicios.html">Servicios de Ingeniería</a></li>
+            <li><a href="portafolio.html">Portafolio de Proyectos</a></li>
+            <li><a href="brisas-del-golf.html">Caso: Brisas del Golf</a></li>
+            <li><a href="proceso.html">Metodología en 4 Fases</a></li>
+            <li><a href="nosotros.html">Capacidad y Cumplimiento</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Especialidades</h4>
+          <ul class="footer-links">
+            <li><a href="servicios.html#cableado">Cableado Cat6A y Fibra OM4</a></li>
+            <li><a href="servicios.html#redes">Switching, Routing &amp; VLANs</a></li>
+            <li><a href="servicios.html#wifi">Wi-Fi 6/6E Alta Densidad</a></li>
+            <li><a href="servicios.html#racks">Saneamiento de Racks MDF/IDF</a></li>
+            <li><a href="servicios.html#seguridad">CCTV IP y Control de Acceso</a></li>
+            <li><a href="cotizacion.html">Cotizador Técnico en Línea</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contacto Corporativo</h4>
+          <ul class="footer-contact-list">
+            <li>
+              <i data-lucide="map-pin"></i>
+              <span>Costa del Este, Av. Centenario, PH Financial Park, Torre Corporativa, Piso 14, Ciudad de Panamá</span>
+            </li>
+            <li>
+              <i data-lucide="phone"></i>
+              <span><a href="tel:+5072094820">+507 209-4820</a> · Guardia SLA: <a href="tel:+50768429100">+507 6842-9100</a></span>
+            </li>
+            <li>
+              <i data-lucide="mail"></i>
+              <a href="mailto:proyectos@mijconnect.com">proyectos@mijconnect.com</a>
+            </li>
+            <li>
+              <i data-lucide="clock"></i>
+              <span>Lun – Vie: 8:00 a.m. – 6:00 p.m.<br>Soporte Crítico NOC/SLA 24/7</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 MIJ CONNECT S.A. Todos los derechos reservados. Ciudad de Panamá, República de Panamá.</p>
+        <span class="footer-standards-note">RUC Corporativo · Ingeniería e Integración de Telecomunicaciones B2B</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
